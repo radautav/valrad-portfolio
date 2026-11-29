@@ -1,0 +1,128 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+
+
+/* ========================================
+   VALRAD ADMIN THEME
+======================================== */
+
+/* Brand colors */
+:root {
+    --valrad-blue: #078bff;
+    --valrad-blue-light: #38bdf8;
+    --valrad-navy: #071326;
+    --valrad-navy-light: #102442;
+}
+
+/* Sidebar navigation */
+.fi-sidebar {
+    border-inline-end: 1px solid rgba(7, 139, 255, 0.12);
+}
+
+/* Navigation item */
+.fi-sidebar-item a {
+    border-radius: 8px;
+    transition: all 0.25s ease;
+}
+
+/* Hover */
+.fi-sidebar-item a:hover {
+    color: var(--valrad-blue) !important;
+    background: rgba(7, 139, 255, 0.08);
+}
+
+/* Active item */
+.fi-sidebar-item-active a {
+    color: var(--valrad-blue) !important;
+    background: rgba(7, 139, 255, 0.12) !important;
+    font-weight: 600;
+}
+
+/* Active item icon */
+.fi-sidebar-item-active a svg {
+    color: var(--valrad-blue) !important;
+}
+
+/* Navigation group labels */
+.fi-sidebar-group-label {
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+/* Dark theme */
+.dark .fi-sidebar {
+    background: var(--valrad-navy);
+    border-inline-end-color: rgba(56, 189, 248, 0.15);
+}
+
+.dark .fi-sidebar-item-active a {
+    background: rgba(7, 139, 255, 0.18) !important;
+}
+
+/* Light theme */
+.fi-sidebar:not(.dark *) {
+    border-inline-end-color: rgba(7, 85, 233, 0.12);
+}
+
+
+/* ========================================
+   VALRAD BRAND LOGO
+======================================== */
+
+.fi-logo {
+    color: #078bff !important;
+    font-size: 1.5rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+.fi-logo:hover {
+    color: #38bdf8 !important;
+    text-shadow: 0 0 12px rgba(7, 139, 255, 0.35);
+}
+
+
+/* ========================================
+   VALRAD TOP BAR
+======================================== */
+
+.fi-topbar {
+    border-bottom: 1px solid rgba(7, 139, 255, 0.15);
+}
+
+.dark .fi-topbar {
+    background: #071326;
+    border-bottom-color: rgba(56, 189, 248, 0.18);
+}
+
+
+/* ========================================
+   VALRAD PRIMARY BUTTONS
+======================================== */
+
+
+/* VALRAD BUTTON HOVER EFFECT */
+
+.fi-btn.fi-color-primary {
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        filter 0.25s ease;
+}
+
+.fi-btn.fi-color-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 18px rgba(7, 139, 255, 0.35);
+    filter: brightness(1.08);
+}
+
+
+/* Rounded button design */
+.fi-btn {
+    border-radius: 8px;
+}
+
