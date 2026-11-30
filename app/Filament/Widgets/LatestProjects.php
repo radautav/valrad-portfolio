@@ -96,7 +96,10 @@ class LatestProjects extends TableWidget
             ->recordActions([
                 EditAction::make()
                     ->label('Редактировать')
-                    ->icon('heroicon-o-pencil-square'),
+                    ->icon('heroicon-o-pencil-square')
+                    ->url(fn(Project $record): string => \App\Filament\Resources\Projects\ProjectResource::getUrl('edit', [
+                        'record' => $record,
+                    ])),
             ])
             ->paginated(false);
     }

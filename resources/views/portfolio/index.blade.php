@@ -69,12 +69,10 @@
 
                                 <div class="project-links d-flex flex-wrap gap-2 mt-auto pt-3">
 
-                                    @if ($project->project_url)
-                                        <a href="{{ $project->project_url }}" class="btn btn-primary"
-                                            target="_blank" rel="noopener noreferrer">
-                                            {{ __('View demo') }}
-                                        </a>
-                                    @endif
+                                    <a href="{{ route('portfolio.show', ['locale' => $locale, 'slug' => $translation->slug]) }}"
+                                        class="btn btn-primary">
+                                        {{ __('View demo') }}
+                                    </a>
 
                                     @if ($project->github_url)
                                         <a href="{{ $project->github_url }}" class="btn btn-outline-light"
