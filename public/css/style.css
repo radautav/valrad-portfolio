@@ -1882,3 +1882,278 @@ a {
         min-height: 44px;
     }
 }
+/* ========================================
+   VALRAD — PROJECT DETAIL HEADER
+======================================== */
+
+.portfolio-detail-header {
+    padding: clamp(28px, 5vw, 64px) 0 32px;
+}
+
+.portfolio-detail-header h1 {
+    font-size: clamp(30px, 4.5vw, 52px);
+    line-height: 1.2;
+    letter-spacing: -0.8px;
+    color: #f8fafc;
+    overflow-wrap: anywhere;
+}
+
+.portfolio-detail-header .lead {
+    max-width: 900px;
+    color: #b8c7dc !important;
+    font-size: clamp(16px, 1.5vw, 19px);
+    line-height: 1.75;
+    margin-bottom: 0;
+}
+
+.project-back-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 18px;
+    margin-bottom: 28px;
+    border-radius: 8px;
+    border-color: #52647e;
+    color: #e5e7eb;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.project-back-link:hover {
+    background: rgba(18, 102, 223, .12);
+    border-color: #1266df;
+    color: #ffffff;
+}
+
+.project-back-link:focus-visible {
+    outline: 2px solid #22d3ee;
+    outline-offset: 3px;
+}
+
+.project-detail-main .project-detail-image {
+    border-radius: 16px;
+    margin-bottom: 32px !important;
+}
+
+.project-detail-main .project-detail-image img {
+    border-radius: 0;
+}
+
+@media (max-width: 575.98px) {
+    .portfolio-detail-header {
+        padding: 24px 0;
+    }
+
+    .portfolio-detail-header h1 {
+        font-size: clamp(28px, 8vw, 36px);
+    }
+
+    .project-back-link {
+        margin-bottom: 20px;
+    }
+
+    .project-detail-main .project-detail-image {
+        border-radius: 12px;
+        margin-bottom: 24px !important;
+    }
+}
+/* ========================================
+   VALRAD — PROJECT DETAIL CONTENT
+======================================== */
+
+.project-detail-content {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.project-detail-content > h2 {
+    color: #f8fafc;
+    font-size: clamp(24px, 3vw, 30px);
+    line-height: 1.3;
+}
+
+.project-description {
+    color: #cbd5e1;
+    font-size: 16px;
+    line-height: 1.85;
+    overflow-wrap: anywhere;
+}
+
+.project-description p {
+    margin-bottom: 18px;
+}
+
+.project-description h2,
+.project-description h3,
+.project-description h4 {
+    color: #f8fafc;
+    line-height: 1.4;
+    margin-top: 28px;
+    margin-bottom: 16px;
+}
+
+.project-description ul,
+.project-description ol {
+    padding-left: 24px;
+    margin-bottom: 20px;
+}
+
+.project-description li {
+    margin-bottom: 8px;
+}
+
+.project-description strong {
+    color: #f8fafc;
+    font-weight: 600;
+}
+
+.project-description a {
+    color: #38bdf8;
+    text-underline-offset: 3px;
+}
+
+.project-description img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+}
+
+.project-description pre {
+    max-width: 100%;
+    overflow-x: auto;
+    padding: 16px;
+    border-radius: 10px;
+    background: #081426;
+}
+
+@media (max-width: 575.98px) {
+    .project-description {
+        font-size: 15px;
+        line-height: 1.75;
+    }
+}
+/* ========================================
+   VALRAD — PROJECT DETAIL TECHNOLOGIES
+======================================== */
+
+.project-detail-technologies {
+    margin-top: 36px;
+    padding: 24px;
+    border: 1px solid #293b56;
+    border-radius: 16px;
+    background: var(--bg-secondary);
+}
+
+.project-detail-technologies h3 {
+    color: #f8fafc;
+    font-size: clamp(20px, 2.5vw, 24px);
+    line-height: 1.3;
+    margin-bottom: 20px !important;
+}
+
+.project-detail-technologies .technology-badge {
+    padding: 8px 14px;
+    border: 1px solid rgba(56, 189, 248, .25);
+    border-radius: 8px;
+    background: rgba(18, 102, 223, .08);
+    color: #bae6fd;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.5;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.project-detail-technologies .technology-badge:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+@media (max-width: 575.98px) {
+    .project-detail-technologies {
+        margin-top: 28px;
+        padding: 18px;
+        border-radius: 12px;
+    }
+
+    .project-detail-technologies .technology-badge {
+        padding: 7px 10px;
+        font-size: 12px;
+    }
+}
+/* ========================================
+   VALRAD — PROJECT DETAIL SIDEBAR
+======================================== */
+
+.project-detail-sidebar {
+    padding: 24px;
+    border: 1px solid #293b56;
+    border-radius: 16px;
+    background: var(--bg-secondary);
+}
+
+.project-detail-sidebar h3 {
+    color: #f8fafc;
+    font-size: 22px;
+    line-height: 1.3;
+    margin-bottom: 24px !important;
+}
+
+.project-detail-sidebar .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.project-detail-sidebar .btn:last-child {
+    margin-bottom: 0 !important;
+}
+
+.project-detail-sidebar .btn-primary {
+    background: #1266df;
+    border-color: #1266df;
+}
+
+.project-detail-sidebar .btn-primary:hover {
+    background: #0e54bd;
+    border-color: #0e54bd;
+}
+
+.project-detail-sidebar .btn-outline-light {
+    color: #cbd5e1;
+    border-color: #52647e;
+}
+
+.project-detail-sidebar .btn-outline-light:hover {
+    background: rgba(18, 102, 223, .12);
+    border-color: #1266df;
+    color: #ffffff;
+}
+
+.project-detail-sidebar .btn:focus-visible {
+    outline: 2px solid #22d3ee;
+    outline-offset: 3px;
+}
+
+@media (max-width: 575.98px) {
+    .project-detail-sidebar {
+        padding: 18px;
+        border-radius: 12px;
+    }
+
+    .project-detail-sidebar h3 {
+        font-size: 20px;
+        margin-bottom: 18px !important;
+    }
+}

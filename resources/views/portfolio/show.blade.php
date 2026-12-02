@@ -12,13 +12,14 @@
     <section class="portfolio-detail-header">
         <div class="container">
 
-            <a href="{{ route('portfolio.index') }}" class="btn btn-outline-light mb-4">
-                ← {{ __('My Portfolio') }}
+            <a href="{{ route('portfolio.index') }}" class="btn btn-outline-light project-back-link">
+                <span aria-hidden="true">←</span>
+                {{ __('My Portfolio') }}
             </a>
 
-            <h1 class="display-4 fw-bold mb-3">
-                {{ $translation->title }}
-            </h1>
+            <h2 class="h3 fw-bold mb-4">
+                {{ __('Project description') }}
+            </h2>
 
             <p class="lead text-secondary">
                 {{ $translation->short_description }}
@@ -27,7 +28,7 @@
         </div>
     </section>
 
-    <main class="container pb-5">
+    <main class="container project-detail-main pb-5">
 
         @if ($project->featured_image)
             <div class="project-detail-image mb-5">
@@ -35,7 +36,7 @@
             </div>
         @endif
 
-        <div class="row g-5">
+        <div class="row gx-4 gy-4">
 
             <div class="col-lg-8">
 
@@ -50,7 +51,7 @@
                     </div>
 
                     @if (!empty($project->technologies))
-                        <div class="project-technologies mt-5">
+                        <div class="project-detail-technologies">
 
                             <h3 class="h4 fw-bold mb-4">
                                 {{ __('Technologies used') }}
@@ -82,7 +83,8 @@
                     @if ($project->project_url)
                         <a href="{{ $project->project_url }}" class="btn btn-primary w-100 mb-3" target="_blank"
                             rel="noopener noreferrer">
-                            {{ __('View demo') }}
+                            {{ __('Visit website') }}
+                            <span aria-hidden="true">↗</span>
                         </a>
                     @endif
 
