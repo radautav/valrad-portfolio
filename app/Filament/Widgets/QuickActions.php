@@ -8,5 +8,9 @@ class QuickActions extends Widget
 {
     protected string $view = 'filament.widgets.quick-actions';
 
-    protected int|string|array $columnSpan = 'full';
+    protected int|string|array $columnSpan = [
+        'default' => 1,
+        'md' => 1,
+        'xl' => 2,
+    ];
 }

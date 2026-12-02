@@ -15,7 +15,11 @@ class LatestProjects extends TableWidget
 {
     protected static ?string $heading = 'Последние проекты';
 
-    protected int|string|array $columnSpan = 'full';
+    protected int|string|array $columnSpan = [
+        'default' => 1,
+        'md' => 2,
+        'xl' => 4,
+    ];
 
 
     public function table(Table $table): Table

@@ -8,7 +8,11 @@ use Filament\Widgets\StatsOverviewWidget\Stat;
 
 class ProjectStats extends StatsOverviewWidget
 {
-    protected int|string|array $columnSpan = 'full';
+    protected int|string|array $columnSpan = [
+        'default' => 1,
+        'md' => 2,
+        'xl' => 4,
+    ];
     protected ?string $pollingInterval = '30s';
 
     protected function getColumns(): int|array
