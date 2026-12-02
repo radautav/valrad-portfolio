@@ -1,5 +1,5 @@
 <header class="site-header">
-    <nav class="navbar navbar-expand-lg">
+    <nav class="navbar navbar-expand-xl">
         <div class="container">
 
             {{-- VALRAD Logo --}}
@@ -10,13 +10,13 @@
 
             {{-- Mobile menu button --}}
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation"
-                aria-controls="mainNavigation" aria-expanded="false" aria-label="Toggle navigation">
+                aria-controls="mainNavigation" aria-expanded="false" aria-label="{{ __('Toggle navigation') }}">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
             {{-- Navigation --}}
             <div class="collapse navbar-collapse" id="mainNavigation">
-                <ul class="navbar-nav ms-auto align-items-lg-center">
+                <ul class="navbar-nav ms-auto align-items-xl-center">
 
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">
@@ -38,12 +38,6 @@
                         </a>
                     </li>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('home') }}#contact">
-                            {{ __('Contact') }}
-                        </a>
-                    </li>
-
                     {{-- Admin --}}
                     @auth
                         <li class="nav-item">
@@ -54,7 +48,7 @@
                     @endauth
 
                     {{-- Language switcher --}}
-                    <li class="nav-item dropdown ms-lg-3 language-switcher">
+                    <li class="nav-item dropdown ms-xl-3 language-switcher">
 
                         @php
                             $locale = app()->getLocale();
@@ -132,7 +126,7 @@
                     </li>
 
                     {{-- Contact button --}}
-                    <li class="nav-item ms-lg-3">
+                    <li class="nav-item ms-xl-3">
                         <a href="{{ route('home') }}#contact" class="btn valrad-contact-btn">
                             {{ __('Contact') }}
                         </a>

@@ -205,7 +205,7 @@ a {
     filter: invert(1);
 }
 
-@media (max-width: 991.98px) {
+@media (max-width: 1199.98px) {
     .site-header .navbar {
         padding: 12px 0;
     }
@@ -1245,7 +1245,7 @@ a {
     font-size: 16px;
 }
 
-@media (max-width: 991px) {
+@media (max-width: 1199.98px) {
     .admin-nav-link {
         margin: 8px 0;
         width: fit-content;
@@ -1345,5 +1345,109 @@ a {
 
     .site-header.scrolled .valrad-logo {
         width: 135px;
+    }
+}
+/* ========================================
+   VALRAD — NAVIGATION IMPROVEMENTS
+======================================== */
+
+.site-header .nav-link {
+    white-space: nowrap;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+}
+
+.site-header .nav-link.active {
+    color: #7dd3fc !important;
+    background: rgba(0, 132, 255, .14);
+}
+
+.site-header .valrad-contact-btn {
+    min-height: 44px;
+    white-space: nowrap;
+    border-radius: 8px;
+    background: #1266df;
+}
+
+.site-header .valrad-contact-btn:hover {
+    background: #0755e9;
+}
+
+.site-header .admin-nav-link {
+    color: #b8c7dc !important;
+    background: rgba(255, 255, 255, .04);
+    border: 1px solid rgba(255, 255, 255, .12);
+}
+
+.site-header .admin-nav-link:hover {
+    color: #fff !important;
+    background: rgba(0, 132, 255, .14);
+    border-color: #1266df;
+    box-shadow: none;
+    transform: none;
+}
+
+/* Keyboard accessibility */
+
+.site-header a:focus-visible,
+.site-header button:focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 3px;
+}
+
+/* Desktop navigation */
+
+@media (min-width: 1200px) {
+    .site-header .navbar-nav {
+        gap: 4px;
+    }
+
+    .site-header .nav-link {
+        padding: 10px 12px !important;
+    }
+
+    .site-header .dropdown-menu {
+        right: 0;
+        left: auto;
+    }
+}
+
+/* Tablet and mobile navigation */
+
+@media (max-width: 1199.98px) {
+    .site-header .navbar-collapse {
+        max-height: 70vh;
+        overflow-y: auto;
+    }
+
+    .site-header .navbar-nav {
+        gap: 6px;
+    }
+
+    .site-header .nav-link {
+        width: 100%;
+        padding: 12px 15px !important;
+        margin: 0;
+    }
+
+    .site-header .admin-nav-link {
+        width: 100%;
+        margin: 0;
+    }
+
+    .site-header .language-switcher {
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px solid var(--border-color);
+    }
+
+    .site-header .dropdown-menu {
+        width: 100%;
+    }
+
+    .site-header .valrad-contact-btn {
+        width: 100%;
+        margin-top: 8px;
     }
 }
