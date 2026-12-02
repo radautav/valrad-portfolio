@@ -32,6 +32,10 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->brandName('VALRAD')
+	    ->brandLogo(asset('images/branding/valrad/logo-light.svg'))
+            ->darkModeBrandLogo(asset('images/branding/valrad/logo-dark.svg'))
+            ->brandLogoHeight('2.5rem')
+            ->favicon(asset('images/branding/valrad/favicon.svg'))
             ->viteTheme('resources/css/filament/admin/theme.css')
             ->login()
             ->profile()
@@ -40,7 +44,7 @@ class AdminPanelProvider extends PanelProvider
                     ->recoverable(),
             ])
             ->colors([
-                'primary' => Color::Blue,
+                'primary' => Color::hex('#1266DF'),
             ])
             ->darkMode(true)
             ->discoverResources(

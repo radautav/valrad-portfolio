@@ -4,8 +4,8 @@
 
             {{-- VALRAD Logo --}}
             <a class="navbar-brand valrad-brand" href="{{ route('home') }}">
-                <span class="brand-symbol">V</span>
-                <span class="brand-name">VALRAD<span class="brand-dot">.</span></span>
+                <img src="{{ asset('images/branding/valrad/logo-dark.svg') }}"
+                    alt="VALRAD" class="valrad-logo">
             </a>
 
             {{-- Mobile menu button --}}

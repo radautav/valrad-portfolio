@@ -1312,3 +1312,38 @@ a {
     line-height: 1;
     color: #171717;
 }
+/* ========================================
+   VALRAD — SVG BRAND LOGO
+======================================== */
+
+.valrad-brand {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.valrad-logo {
+    display: block;
+    width: 180px;
+    height: auto;
+    max-width: 100%;
+    transition: width 0.25s ease;
+}
+
+/* Compact sticky header */
+
+.site-header.scrolled .valrad-logo {
+    width: 160px;
+}
+
+/* Mobile devices */
+
+@media (max-width: 767.98px) {
+    .valrad-logo {
+        width: 145px;
+    }
+
+    .site-header.scrolled .valrad-logo {
+        width: 135px;
+    }
+}
