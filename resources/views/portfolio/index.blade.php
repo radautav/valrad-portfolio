@@ -33,8 +33,7 @@
                             <div class="project-image-wrapper">
 
                                 @if ($project->featured_image)
-                                    <img src="{{ asset('storage/' . $project->featured_image) }}"
-                                        class="project-image"
+                                    <img src="{{ asset('storage/' . $project->featured_image) }}" class="project-image"
                                         alt="{{ $translation->title }}">
                                 @else
                                     <div class="project-placeholder">
@@ -44,8 +43,8 @@
 
                                 @if ($project->is_featured)
                                     <span class="featured-badge">
-                                        <span class="featured-star">★</span>
-                                        Featured Project
+                                        <span class="featured-star" aria-hidden="true">★</span>
+                                        {{ __('Featured project') }}
                                     </span>
                                 @endif
 
@@ -57,8 +56,11 @@
 
                             <div class="card-body p-4 d-flex flex-column">
                                 <h2 class="h4 fw-bold">
-                                    <a href="{{ route('portfolio.show', ['slug' => $translation->slug]) }}"
-                                        class="project-title-link">
+                                    <a href="{{ route('portfolio.show', [
+                        'locale' => $translation->locale,
+                        'slug' => $translation->slug
+                    ])
+                                                        }}" class="project-title-link">
                                         {{ $translation->title }}
                                     </a>
                                 </h2>
@@ -66,24 +68,32 @@
                                 <p class="text-secondary">
                                     {{ $translation->short_description }}
                                 </p>
-
+                                @if (!empty($project->technologies))
+                                    <div class="project-technologies">
+                                        @foreach ($project->technologies as $technology)
+                                            <span>{{ $technology }}</span>
+                                        @endforeach
+                                    </div>
+                                @endif
                                 <div class="project-links d-flex flex-wrap gap-2 mt-auto pt-3">
 
-                                    <a href="{{ route('portfolio.show', ['locale' => $locale, 'slug' => $translation->slug]) }}"
-                                        class="btn btn-primary">
-                                        {{ __('View demo') }}
+                                    <a href="{{ route('portfolio.show', [
+                        'locale' => $translation->locale,
+                        'slug' => $translation->slug
+                    ]) }}" class="btn btn-primary">
+                                        {{ __('Project details') }}
                                     </a>
 
                                     @if ($project->github_url)
-                                        <a href="{{ $project->github_url }}" class="btn btn-outline-light"
-                                            target="_blank" rel="noopener noreferrer">
+                                        <a href="{{ $project->github_url }}" class="btn btn-outline-light" target="_blank"
+                                            rel="noopener noreferrer">
                                             {{ __('Source code') }}
                                         </a>
                                     @endif
 
                                     @if ($project->figma_url)
-                                        <a href="{{ $project->figma_url }}" class="btn btn-outline-light"
-                                            target="_blank" rel="noopener noreferrer">
+                                        <a href="{{ $project->figma_url }}" class="btn btn-outline-light" target="_blank"
+                                            rel="noopener noreferrer">
                                             {{ __('Figma design') }}
                                         </a>
                                     @endif
@@ -101,6 +111,7 @@
                     <p class="text-secondary">
                         {{ __('My work will appear here soon') }}
                     </p>
+
                 </div>
             @endforelse
 

@@ -182,7 +182,10 @@
 
             <div class="section-heading">
                 <div>
-                    <p class="section-eyebrow">{{ __('Selected works') }}</p>
+                    <p class="section-eyebrow">
+                        {{ __('Selected works') }}
+                    </p>
+
                     <h2>{{ __('Featured projects') }}</h2>
                 </div>
 
@@ -204,29 +207,69 @@
 
                     @if ($translation)
 
-                        <div class="col-md-6 col-lg-4">
+                            <div class="col-md-6 col-lg-4">
 
-                            <article class="featured-card">
+                                <article class="card project-card h-100 {{ $project->is_featured ? 'project-card-featured' : '' }}">
 
-                                @if ($project->featured_image)
-                                    <img src="{{ asset('storage/' . $project->featured_image) }}" alt="{{ $translation->title }}">
-                                @else
-                                    <div class="featured-placeholder">
-                                        {{ __('Project placeholder') }}
+                                    <div class="project-image-wrapper">
+
+                                        @if ($project->featured_image)
+                                            <img src="{{ asset('storage/' . $project->featured_image) }}" class="project-image"
+                                                alt="{{ $translation->title }}" loading="lazy" decoding="async">
+                                        @else
+                                            <div class="project-placeholder">
+                                                {{ __('Project placeholder') }}
+                                            </div>
+                                        @endif
+
+                                        @if ($project->is_featured)
+                                            <span class="featured-badge">
+                                                <span class="featured-star" aria-hidden="true">★</span>
+                                                {{ __('Featured project') }}
+                                            </span>
+                                        @endif
+
                                     </div>
-                                @endif
 
-                                <div class="featured-card-content">
-                                    <h3>{{ $translation->title }}</h3>
+                                    <div class="card-body p-4 d-flex flex-column">
 
-                                    <p>
-                                        {{ $translation->short_description }}
-                                    </p>
-                                </div>
+                                        <h3 class="h4 fw-bold">
+                                            <a href="{{ route('portfolio.show', [
+                            'locale' => $translation->locale,
+                            'slug' => $translation->slug
+                        ]) }}" class="project-title-link">
+                                                {{ $translation->title }}
+                                            </a>
+                                        </h3>
 
-                            </article>
+                                        <p class="text-secondary">
+                                            {{ $translation->short_description }}
+                                        </p>
 
-                        </div>
+                                        @if (!empty($project->technologies))
+                                            <div class="project-technologies">
+                                                @foreach ($project->technologies as $technology)
+                                                    <span>{{ $technology }}</span>
+                                                @endforeach
+                                            </div>
+                                        @endif
+
+                                        <div class="project-links d-flex flex-wrap gap-2 mt-auto pt-3">
+
+                                            <a href="{{ route('portfolio.show', [
+                            'locale' => $translation->locale,
+                            'slug' => $translation->slug
+                        ]) }}" class="btn btn-primary">
+                                                {{ __('Project details') }}
+                                            </a>
+
+                                        </div>
+
+                                    </div>
+
+                                </article>
+
+                            </div>
 
                     @endif
 

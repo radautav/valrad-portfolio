@@ -1723,3 +1723,162 @@ a {
         margin-top: 0;
     }
 }
+/* ========================================
+   VALRAD — PROJECT TECHNOLOGIES
+======================================== */
+
+.project-technologies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 4px 0 16px;
+}
+
+.project-technologies span {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border: 1px solid rgba(56, 189, 248, .22);
+    border-radius: 6px;
+    background: rgba(18, 102, 223, .08);
+    color: #bae6fd;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+}
+/* ========================================
+   VALRAD — PROJECT CARD IMPROVEMENTS
+======================================== */
+
+.project-card {
+    border-radius: 16px;
+}
+
+.project-image-wrapper {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    background: #081426;
+}
+
+.project-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+.project-placeholder {
+    width: 100%;
+    height: 100%;
+}
+
+.project-card .card-body {
+    padding: 20px !important;
+}
+
+.project-card .card-body h2 {
+    font-size: clamp(20px, 2vw, 24px);
+    line-height: 1.3;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.project-card .text-secondary,
+.portfolio-header .text-secondary {
+    color: #b8c7dc !important;
+}
+
+.project-card .card-body p {
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 16px;
+}
+
+.project-card .project-links .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.project-card .project-links .btn-primary {
+    width: 100%;
+    background: #1266df;
+    border-color: #1266df;
+}
+
+.project-card .project-links .btn-primary:hover {
+    background: #0e54bd;
+    border-color: #0e54bd;
+}
+
+.project-card .project-links .btn:focus-visible,
+.project-title-link:focus-visible {
+    outline: 2px solid #22d3ee;
+    outline-offset: 3px;
+}
+
+.project-card:hover .project-image {
+    transform: none;
+}
+
+@media (max-width: 575.98px) {
+    .project-card .card-body {
+        padding: 18px !important;
+    }
+
+    .project-card .project-links .btn {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-card,
+    .project-card:hover,
+    .project-image {
+        transition: none;
+        transform: none;
+    }
+}
+/* ========================================
+   VALRAD — FEATURED PROJECTS IMPROVEMENTS
+======================================== */
+
+.featured-section {
+    padding: clamp(48px, 7vw, 100px) 0;
+}
+
+.featured-section .project-card .card-body h3 {
+    font-size: clamp(20px, 2vw, 24px);
+    line-height: 1.3;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 575.98px) {
+    .featured-section .section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 24px;
+    }
+
+    .featured-section .section-heading h2 {
+        font-size: clamp(26px, 7vw, 32px);
+    }
+
+    .featured-section .all-projects-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
+}
