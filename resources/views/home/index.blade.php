@@ -9,7 +9,7 @@
     {{-- HERO SECTION --}}
     <section class="hero-section">
         <div class="container">
-            <div class="row align-items-center min-vh-75">
+            <div class="row align-items-center g-4 hero-row">
 
                 <div class="col-lg-7">
 
@@ -21,21 +21,22 @@
                     <h1 class="hero-title">
                         VALRAD
                         <br>
-                        {{ __('Ideas into Digital Reality') }}
+                        <span>{{ __('Ideas into Digital Reality') }}</span>
                     </h1>
 
                     <p class="hero-description">
-                        {{ __('VALRAD digital description') }}
+                        {{ __('Hero commercial description') }}
                     </p>
 
                     <div class="hero-buttons">
-                        <a href="{{ route('portfolio.index') }}" class="btn-main">
-                            {{ __('View projects') }}
-                            <span>↗</span>
+                        <a href="#contact" class="btn-main">
+                            {{ __('Contact me') }}
+                            <span aria-hidden="true">→</span>
                         </a>
 
-                        <a href="#contact" class="btn-outline">
-                            {{ __('Contact me') }}
+                        <a href="{{ route('portfolio.index') }}" class="btn-outline">
+                            {{ __('View projects') }}
+                            <span aria-hidden="true">↗</span>
                         </a>
                     </div>
 
@@ -117,7 +118,7 @@
     {{-- ABOUT PREVIEW --}}
     <section class="about-preview-section">
         <div class="container">
-            <div class="row align-items-center g-5">
+            <div class="row align-items-center gx-4 gy-5">
 
                 <div class="col-lg-5">
                     <div class="about-visual">

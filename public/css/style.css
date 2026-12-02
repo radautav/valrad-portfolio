@@ -1451,3 +1451,275 @@ a {
         margin-top: 8px;
     }
 }
+/* ========================================
+   VALRAD — HERO IMPROVEMENTS
+======================================== */
+
+.hero-section {
+    padding: clamp(36px, 6vw, 80px) 0;
+}
+
+.hero-row {
+    min-height: 560px;
+}
+
+.hero-label {
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.hero-title {
+    font-size: clamp(32px, 4.5vw, 64px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+    overflow-wrap: break-word;
+}
+
+.hero-description {
+    font-size: clamp(16px, 1.4vw, 18px);
+    line-height: 1.65;
+    margin: 24px 0 28px;
+    max-width: 580px;
+}
+
+.hero-buttons {
+    gap: 12px;
+}
+
+.hero-buttons .btn-main,
+.hero-buttons .btn-outline {
+    min-height: 48px;
+    justify-content: center;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.hero-buttons a:focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 4px;
+}
+
+.hero-technologies {
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.hero-technologies span {
+    padding: 7px 12px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, .03);
+    font-size: 13px;
+}
+
+/* TABLET */
+
+@media (max-width: 991.98px) {
+    .hero-row {
+        min-height: auto;
+    }
+
+    .hero-section {
+        padding: 50px 0;
+    }
+
+    .hero-visual {
+        margin-top: 20px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 575.98px) {
+    .hero-section {
+        padding: 36px 0;
+    }
+
+    .hero-title {
+        font-size: clamp(30px, 8.5vw, 42px);
+        letter-spacing: -1px;
+    }
+
+    .hero-label {
+        font-size: 11px;
+        letter-spacing: 1px;
+        margin-bottom: 16px;
+    }
+
+    .hero-description {
+        font-size: 16px;
+        line-height: 1.65;
+        margin: 20px 0 24px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .hero-buttons .btn-main,
+    .hero-buttons .btn-outline {
+        width: 100%;
+    }
+
+    .hero-technologies {
+        gap: 8px;
+        margin-top: 24px;
+    }
+
+    .hero-visual {
+        margin-top: 16px;
+    }
+}/* ========================================
+   VALRAD — HERO CODE VISUAL IMPROVEMENTS
+======================================== */
+
+.hero-visual {
+    min-height: 400px;
+    padding: 20px 12px;
+}
+
+.hero-visual .visual-glow {
+    width: min(280px, 80%);
+    height: 280px;
+    filter: blur(110px);
+    pointer-events: none;
+}
+
+.hero-visual .code-card {
+    width: 100%;
+    min-width: 0;
+    max-width: 420px;
+    border-radius: 16px;
+}
+
+.hero-visual .code-header {
+    padding: 14px 18px;
+}
+
+.hero-visual .code-header > span {
+    flex-shrink: 0;
+}
+
+.hero-visual .code-content {
+    padding: 20px;
+    font-size: clamp(12px, 1.2vw, 14px);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.hero-visual .code-content p {
+    margin-bottom: 8px;
+}
+
+.hero-visual .code-content p:last-child {
+    margin-bottom: 0;
+}
+
+.hero-visual .code-footer {
+    padding: 14px 18px;
+    line-height: 1.5;
+}
+
+.hero-visual .floating-badge {
+    padding: 10px 14px;
+    border-radius: 10px;
+}
+
+.hero-visual .badge-one {
+    top: 0;
+    right: 0;
+}
+
+.hero-visual .badge-two {
+    bottom: 0;
+    left: 0;
+}
+
+/* TABLET */
+
+@media (max-width: 991.98px) {
+    .hero-visual {
+        max-width: 500px;
+        min-height: 380px;
+        margin-left: auto;
+        margin-right: auto;
+        padding: 24px 16px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 575.98px) {
+    .hero-visual {
+        min-height: auto;
+        padding: 0;
+        margin-top: 8px;
+    }
+
+    .hero-visual .code-card {
+        max-width: 100%;
+        border-radius: 12px;
+    }
+
+    .hero-visual .code-header {
+        padding: 12px 14px;
+    }
+
+    .hero-visual .code-content {
+        padding: 16px 12px;
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .hero-visual .code-content p {
+        margin-bottom: 6px;
+    }
+
+    .hero-visual .indent {
+        padding-left: 12px;
+    }
+
+    .hero-visual .indent-2 {
+        padding-left: 24px;
+    }
+
+    .hero-visual .code-footer {
+        padding: 12px 14px;
+        font-size: 11px;
+    }
+
+    .hero-visual .floating-badge {
+        display: none;
+    }
+
+    .hero-visual .visual-glow {
+        width: 180px;
+        height: 180px;
+        filter: blur(80px);
+        opacity: .15;
+    }
+}
+/* HERO — FLOATING BADGES POSITION */
+
+@media (min-width: 576px) {
+    .hero-visual {
+        padding: 40px 28px;
+    }
+
+    .hero-visual .badge-one {
+        top: 0;
+        right: 0;
+    }
+
+    .hero-visual .badge-two {
+        bottom: 0;
+        left: 0;
+    }
+}
+
+@media (min-width: 576px) and (max-width: 991.98px) {
+    .hero-visual {
+        margin-top: 0;
+    }
+}
