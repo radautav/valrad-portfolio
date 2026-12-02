@@ -18,12 +18,31 @@ use Filament\Tables\Table;
 
 class ProjectResource extends Resource
 {
-    protected static string|\UnitEnum|null $navigationGroup = 'Портфолио';
     protected static ?string $model = Project::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     protected static ?string $recordTitleAttribute = 'id';
+
+    public static function getNavigationGroup(): string|\UnitEnum|null
+    {
+        return __('Portfolio');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('Projects');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return __('Project');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('Projects');
+    }
 
     public static function form(Schema $schema): Schema
     {

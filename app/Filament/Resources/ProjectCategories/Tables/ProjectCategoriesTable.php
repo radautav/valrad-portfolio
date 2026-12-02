@@ -24,7 +24,7 @@ class ProjectCategoriesTable
             )
             ->columns([
                 TextColumn::make('name')
-                    ->label('Название категории')
+                    ->label(__('Category name'))
                     ->state(function (ProjectCategory $record): string {
                         return $record->translations
                             ->firstWhere('locale', app()->getLocale())?->name
@@ -57,26 +57,26 @@ class ProjectCategoriesTable
                     ->searchable(),
 
                 TextColumn::make('projects_count')
-                    ->label('Проекты')
+                    ->label(__('Projects'))
                     ->sortable(),
 
                 IconColumn::make('is_active')
-                    ->label('Активна')
+                    ->label(__('Active'))
                     ->boolean(),
 
                 TextColumn::make('sort_order')
-                    ->label('Порядок')
+                    ->label(__('Sort order'))
                     ->numeric()
                     ->sortable(),
 
                 TextColumn::make('created_at')
-                    ->label('Создана')
+                    ->label(__('Created at'))
                     ->dateTime('d.m.Y H:i')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
 
                 TextColumn::make('updated_at')
-                    ->label('Обновлена')
+                    ->label(__('Updated at'))
                     ->dateTime('d.m.Y H:i')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),

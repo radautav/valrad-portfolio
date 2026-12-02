@@ -16,17 +16,17 @@ class ProjectCategoryForm
         return $schema
             ->components([
                 TextInput::make('slug')
-                    ->label('URL категории')
+                    ->label(__('Category URL'))
                     ->required()
                     ->unique(ignoreRecord: true)
                     ->maxLength(255),
 
                 Repeater::make('translations')
-                    ->label('Переводы категории')
+                    ->label(__('Category translations'))
                     ->relationship()
                     ->schema([
                         Select::make('locale')
-                            ->label('Язык')
+                            ->label(__('Language'))
                             ->options([
                                 'ru' => 'Русский',
                                 'ro' => 'Română',
@@ -35,12 +35,12 @@ class ProjectCategoryForm
                             ->required(),
 
                         TextInput::make('name')
-                            ->label('Название категории')
+                            ->label(__('Category name'))
                             ->required()
                             ->maxLength(255),
 
                         Textarea::make('description')
-                            ->label('Описание категории')
+                            ->label(__('Category description'))
                             ->rows(3),
                     ])
                     ->columns(2)
@@ -53,11 +53,11 @@ class ProjectCategoryForm
                     ->columnSpanFull(),
 
                 Toggle::make('is_active')
-                    ->label('Активная категория')
+                    ->label(__('Active category'))
                     ->default(true),
 
                 TextInput::make('sort_order')
-                    ->label('Порядок отображения')
+                    ->label(__('Sort order'))
                     ->numeric()
                     ->default(0),
             ]);

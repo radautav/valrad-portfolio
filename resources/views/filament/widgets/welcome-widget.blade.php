@@ -100,19 +100,27 @@
             </div>
 
             <h1 class="valrad-welcome-title">
-                Добро пожаловать в <span>VALRAD</span>
+                {{ __('Welcome to') }} <span>VALRAD</span>
             </h1>
 
             <p class="valrad-welcome-subtitle">
                 Ideas into Digital Reality.
                 <br>
-                Ваша цифровая студия для создания современных веб-решений.
+                {{ __('Admin welcome description') }}
             </p>
 
             <div class="valrad-welcome-tags">
-                <span class="valrad-welcome-tag">Creative Design</span>
-                <span class="valrad-welcome-tag">Web Development</span>
-                <span class="valrad-welcome-tag">Digital Solutions</span>
+                <span class="valrad-welcome-tag">
+                    {{ __('Creative Design') }}
+                </span>
+
+                <span class="valrad-welcome-tag">
+                    {{ __('Web Development') }}
+                </span>
+
+                <span class="valrad-welcome-tag">
+                    {{ __('Digital Solutions') }}
+                </span>
             </div>
 
         </div>

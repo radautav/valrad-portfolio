@@ -24,6 +24,16 @@ class ProjectTranslationResource extends Resource
 
     protected static bool $shouldRegisterNavigation = false;
 
+    public static function getModelLabel(): string
+    {
+        return __('Project translation');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('Project translations');
+    }
+
     public static function form(Schema $schema): Schema
     {
         return ProjectTranslationForm::configure($schema);

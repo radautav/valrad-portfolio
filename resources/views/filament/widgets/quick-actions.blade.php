@@ -1,11 +1,11 @@
 <x-filament-widgets::widget>
     <x-filament::section>
         <x-slot name="heading">
-            Быстрые действия
+            {{ __('Quick actions') }}
         </x-slot>
 
         <x-slot name="description">
-            Управление портфолио VALRAD
+            {{ __('VALRAD portfolio management') }}
         </x-slot>
 
         <style>
@@ -162,8 +162,7 @@
 
             {{-- CREATE PROJECT --}}
 
-            <a href="{{ route('filament.admin.resources.projects.create') }}"
-               class="valrad-action-card">
+            <a href="{{ route('filament.admin.resources.projects.create') }}" class="valrad-action-card">
 
                 <div class="valrad-action-icon">
                     <x-filament::icon icon="heroicon-o-plus" />
@@ -171,11 +170,11 @@
 
                 <div class="valrad-action-content">
                     <div class="valrad-action-title">
-                        Добавить проект
+                        {{ __('Add project') }}
                     </div>
 
                     <div class="valrad-action-description">
-                        Создать новый проект
+                        {{ __('Create a new project') }}
                     </div>
                 </div>
 
@@ -187,8 +186,7 @@
 
             {{-- ALL PROJECTS --}}
 
-            <a href="{{ route('filament.admin.resources.projects.index') }}"
-               class="valrad-action-card">
+            <a href="{{ route('filament.admin.resources.projects.index') }}" class="valrad-action-card">
 
                 <div class="valrad-action-icon">
                     <x-filament::icon icon="heroicon-o-rectangle-stack" />
@@ -196,11 +194,11 @@
 
                 <div class="valrad-action-content">
                     <div class="valrad-action-title">
-                        Все проекты
+                        {{ __('All projects') }}
                     </div>
 
                     <div class="valrad-action-description">
-                        Просмотр и редактирование
+                        {{ __('View and edit') }}
                     </div>
                 </div>
 
@@ -212,10 +210,8 @@
 
             {{-- OPEN WEBSITE --}}
 
-            <a href="{{ url('/') }}"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="valrad-action-card">
+            <a href="{{ url('/' . app()->getLocale()) }}" target="_blank" rel="noopener noreferrer"
+                class="valrad-action-card">
 
                 <div class="valrad-action-icon">
                     <x-filament::icon icon="heroicon-o-globe-alt" />
@@ -223,11 +219,11 @@
 
                 <div class="valrad-action-content">
                     <div class="valrad-action-title">
-                        Открыть сайт
+                        {{ __('Open website') }}
                     </div>
 
                     <div class="valrad-action-description">
-                        Посмотреть публичную страницу
+                        {{ __('View public website') }}
                     </div>
                 </div>
 

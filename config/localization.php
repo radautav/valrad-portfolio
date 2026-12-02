@@ -12,7 +12,7 @@ return [
     |
     */
 
-    'default' => env('APP_LOCALE', 'en'),
+    'default' => env('ADMIN_LOCALE', 'ru'),
 
     'fallback' => env('APP_FALLBACK_LOCALE', 'en'),
 

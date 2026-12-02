@@ -15,32 +15,32 @@ class ProjectCategoryInfolist
     {
         return $schema
             ->components([
-                Section::make('Основная информация')
+                Section::make(__('Basic information'))
                     ->schema([
                         TextEntry::make('slug')
-                            ->label('URL категории'),
+                            ->label(__('Category URL')),
 
                         IconEntry::make('is_active')
-                            ->label('Активна')
+                            ->label(__('Active'))
                             ->boolean(),
 
                         TextEntry::make('sort_order')
-                            ->label('Порядок отображения')
+                            ->label(__('Sort order'))
                             ->numeric(),
 
                         TextEntry::make('projects_count')
-                            ->label('Количество проектов')
+                            ->label(__('Projects count'))
                             ->state(fn (ProjectCategory $record): int => $record->projects()->count()),
                     ])
                     ->columns(2),
 
-                Section::make('Переводы')
+                Section::make(__('Translations'))
                     ->schema([
                         RepeatableEntry::make('translations')
                             ->label('')
                             ->schema([
                                 TextEntry::make('locale')
-                                    ->label('Язык')
+                                    ->label(__('Language'))
                                     ->formatStateUsing(fn (string $state): string => match ($state) {
                                         'ru' => 'Русский',
                                         'ro' => 'Română',
@@ -49,25 +49,25 @@ class ProjectCategoryInfolist
                                     }),
 
                                 TextEntry::make('name')
-                                    ->label('Название'),
+                                    ->label(__('Category name')),
 
                                 TextEntry::make('description')
-                                    ->label('Описание')
-                                    ->placeholder('Описание не указано')
+                                    ->label(__('Category description'))
+                                    ->placeholder(__('No description provided'))
                                     ->columnSpanFull(),
                             ])
                             ->columns(2),
                     ]),
 
-                Section::make('Даты')
+                Section::make(__('System information'))
                     ->schema([
                         TextEntry::make('created_at')
-                            ->label('Создана')
+                            ->label(__('Created at'))
                             ->dateTime('d.m.Y H:i')
                             ->placeholder('-'),
 
                         TextEntry::make('updated_at')
-                            ->label('Обновлена')
+                            ->label(__('Updated at'))
                             ->dateTime('d.m.Y H:i')
                             ->placeholder('-'),
                     ])

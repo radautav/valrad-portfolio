@@ -15,16 +15,16 @@ class ProjectTranslationsTable
         return $table
             ->columns([
                 TextColumn::make('project.id')
-                    ->label('ID проекта')
+                    ->label(__('Project ID'))
                     ->sortable(),
 
                 TextColumn::make('title')
-                    ->label('Название')
+                    ->label(__('Project title'))
                     ->searchable()
                     ->sortable(),
 
                 TextColumn::make('locale')
-                    ->label('Язык')
+                    ->label(__('Language'))
                     ->badge()
                     ->formatStateUsing(fn (string $state): string => strtoupper($state)),
 
@@ -33,7 +33,7 @@ class ProjectTranslationsTable
                     ->searchable(),
 
                 TextColumn::make('updated_at')
-                    ->label('Обновлено')
+                    ->label(__('Updated at'))
                     ->dateTime('d.m.Y H:i')
                     ->sortable(),
             ])

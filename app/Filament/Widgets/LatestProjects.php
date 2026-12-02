@@ -13,8 +13,6 @@ use Filament\Tables\Filters\SelectFilter;
 
 class LatestProjects extends TableWidget
 {
-    protected static ?string $heading = 'Последние проекты';
-
     protected int|string|array $columnSpan = [
         'default' => 1,
         'md' => 2,
@@ -36,23 +34,25 @@ class LatestProjects extends TableWidget
             ->with('translations');
 
         return $table
+            ->heading(__('Latest projects'))
             ->query($query)
             ->columns([
                 ImageColumn::make('featured_image')
-                    ->label('Изображение')
+                    ->label(__('Image'))
                     ->disk('public')
                     ->square()
                     ->size(60),
 
                 TextColumn::make('title')
-                    ->label('Название проекта')
+                    ->label(__('Project title'))
                     ->getStateUsing(function (Project $record): string {
                         $translation = $record->translations
                             ->firstWhere('locale', app()->getLocale());
 
                         return $translation?->title
+                            ?? $record->translations->firstWhere('locale', 'ru')?->title
                             ?? $record->translations->first()?->title
-                            ?? 'Без названия';
+                            ?? __('Untitled');
                     })
                     ->searchable(
                         query: function (Builder $query, string $search): Builder {
@@ -75,8 +75,13 @@ class LatestProjects extends TableWidget
                     ),
 
                 TextColumn::make('status')
-                    ->label('Статус')
+                    ->label(__('Status'))
                     ->badge()
+                    ->formatStateUsing(fn(string $state): string => match ($state) {
+                        'published' => __('Published status'),
+                        'draft' => __('Draft status'),
+                        default => $state,
+                    })
                     ->color(fn(string $state): string => match ($state) {
                         'published' => 'success',
                         'draft' => 'warning',
@@ -84,22 +89,22 @@ class LatestProjects extends TableWidget
                     }),
 
                 TextColumn::make('created_at')
-                    ->label('Дата создания')
+                    ->label(__('Created at'))
                     ->dateTime('d.m.Y H:i')
                     ->sortable(),
             ])
             ->defaultSort('created_at', 'desc')
             ->filters([
                 SelectFilter::make('status')
-                    ->label('Статус проекта')
+                    ->label(__('Project status'))
                     ->options([
-                        'published' => 'Опубликовано',
-                        'draft' => 'Черновик',
+                        'published' => __('Published status'),
+                        'draft' => __('Draft status'),
                     ]),
             ])
             ->recordActions([
                 EditAction::make()
-                    ->label('Редактировать')
+                    ->label(__('Edit'))
                     ->icon('heroicon-o-pencil-square')
                     ->url(fn(Project $record): string => \App\Filament\Resources\Projects\ProjectResource::getUrl('edit', [
                         'record' => $record,

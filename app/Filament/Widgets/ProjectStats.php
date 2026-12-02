@@ -13,6 +13,7 @@ class ProjectStats extends StatsOverviewWidget
         'md' => 2,
         'xl' => 4,
     ];
+
     protected ?string $pollingInterval = '30s';
 
     protected function getColumns(): int|array
@@ -43,23 +44,27 @@ class ProjectStats extends StatsOverviewWidget
             : 0;
 
         return [
-            Stat::make('Всего проектов', $total)
-                ->description('Все проекты в портфолио')
+            Stat::make(__('Total projects'), $total)
+                ->description(__('All portfolio projects'))
                 ->descriptionIcon('heroicon-o-rectangle-stack')
                 ->color('primary'),
 
-            Stat::make('Опубликовано', $published)
-                ->description($publishedPercentage . '% от всех проектов')
+            Stat::make(__('Published'), $published)
+                ->description(__(':percentage% of all projects', [
+                    'percentage' => $publishedPercentage,
+                ]))
                 ->descriptionIcon('heroicon-o-check-circle')
                 ->color('success'),
 
-            Stat::make('Черновики', $drafts)
-                ->description($draftsPercentage . '% от всех проектов')
+            Stat::make(__('Drafts'), $drafts)
+                ->description(__(':percentage% of all projects', [
+                    'percentage' => $draftsPercentage,
+                ]))
                 ->descriptionIcon('heroicon-o-document-text')
                 ->color('warning'),
 
-            Stat::make('Избранные проекты', $featured)
-                ->description('Отмечены как избранные')
+            Stat::make(__('Featured projects'), $featured)
+                ->description(__('Marked as featured'))
                 ->descriptionIcon('heroicon-o-star')
                 ->color('info'),
         ];

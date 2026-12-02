@@ -23,19 +23,20 @@ class ProjectTranslationForm
         return $schema
             ->components([
 
-                Section::make('Project')
-                    ->description('Основной проект и язык перевода')
+                Section::make(__('Project'))
+                    ->description(__('Main project and translation language'))
                     ->schema([
 
                         Select::make('project_id')
-                            ->label('Проект')
+                            ->label(__('Project'))
                             ->options(fn() => Project::with('translations')
                                 ->get()
                                 ->mapWithKeys(fn($project) => [
                                     $project->id => $project->translations
-                                        ->firstWhere('locale', 'ru')?->title
+                                        ->firstWhere('locale', app()->getLocale())?->title
+                                        ?? $project->translations->firstWhere('locale', 'ru')?->title
                                         ?? $project->translations->first()?->title
-                                        ?? 'Проект #' . $project->id,
+                                        ?? __('Project') . ' #' . $project->id,
                                 ]))
                             ->default(fn() => request()->query('project_id'))
                             ->disabled(fn(?ProjectTranslation $record): bool => $record !== null)
@@ -45,7 +46,7 @@ class ProjectTranslationForm
 
 
                         Select::make('locale')
-                            ->label('Язык')
+                            ->label(__('Language'))
                             ->options(function (Get $get, ?ProjectTranslation $record): array {
                                 $options = [
                                     'ru' => 'Русский',
@@ -81,13 +82,13 @@ class ProjectTranslationForm
                     ])
                     ->columns(2),
 
-                Section::make('Translation')
-                    ->description('Название и содержание проекта на выбранном языке')
+                Section::make(__('Translation'))
+                    ->description(__('Project content in the selected language'))
                     ->schema([
 
 
                         TextInput::make('title')
-                            ->label('Название проекта')
+                            ->label(__('Project title'))
                             ->required()
                             ->maxLength(255)
                             ->live(onBlur: true)
@@ -155,7 +156,7 @@ class ProjectTranslationForm
                             ]),
 
                         Textarea::make('short_description')
-                            ->label('Краткое описание')
+                            ->label(__('Short description'))
                             ->rows(3)
                             ->live(onBlur: true)
                             ->afterStateUpdated(function (?string $state, Get $get, Set $set): void {
@@ -165,26 +166,26 @@ class ProjectTranslationForm
                             })
                             ->columnSpanFull(),
                         RichEditor::make('description')
-                            ->label('Описание проекта')
+                            ->label(__('Project description'))
                             ->columnSpanFull(),
                     ])
                     ->columns(2),
 
                 Section::make('SEO')
-                    ->description('Поисковая оптимизация')
+                    ->description(__('Search engine optimization'))
                     ->schema([
 
                         TextInput::make('seo_title')
-                            ->label('SEO Title')
+                            ->label(__('SEO Title'))
                             ->maxLength(255),
 
                         Textarea::make('seo_description')
-                            ->label('SEO Description')
+                            ->label(__('SEO Description'))
                             ->rows(3)
                             ->columnSpanFull(),
 
                         TextInput::make('canonical_url')
-                            ->label('Canonical URL')
+                            ->label(__('Canonical URL'))
                             ->url()
                             ->maxLength(2048)
                             ->live()

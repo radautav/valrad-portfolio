@@ -26,16 +26,17 @@ class ProjectsTable
                     ->sortable(),
 
                 TextColumn::make('title')
-                    ->label('Название')
+                    ->label(__('Project title'))
                     ->state(
                         fn(Project $record): string =>
-                            $record->translations->firstWhere('locale', 'ru')?->title
+                            $record->translations->firstWhere('locale', app()->getLocale())?->title
+                            ?? $record->translations->firstWhere('locale', 'ru')?->title
                             ?? $record->translations->first()?->title
-                            ?? 'Без названия'
+                            ?? __('Untitled')
                     ),
 
                 TextColumn::make('languages')
-                    ->label('Языки')
+                    ->label(__('Languages'))
                     ->state(function (Project $record): HtmlString {
                         $locales = [
                             'ru' => 'RU',
@@ -74,8 +75,13 @@ class ProjectsTable
                     ->html(),
 
                 TextColumn::make('status')
-                    ->label('Статус')
+                    ->label(__('Status'))
                     ->badge()
+                    ->formatStateUsing(fn(string $state): string => match ($state) {
+                        'published' => __('Published status'),
+                        'draft' => __('Draft status'),
+                        default => $state,
+                    })
                     ->color(fn(string $state): string => match ($state) {
                         'published' => 'success',
                         'draft' => 'gray',
@@ -83,24 +89,24 @@ class ProjectsTable
                     }),
 
                 IconColumn::make('is_featured')
-                    ->label('Избранный')
+                    ->label(__('Featured project'))
                     ->boolean(),
 
                 TextColumn::make('sort_order')
-                    ->label('Порядок')
+                    ->label(__('Sort order'))
                     ->sortable(),
 
                 TextColumn::make('created_at')
-                    ->label('Дата создания')
+                    ->label(__('Created at'))
                     ->dateTime('d.m.Y')
                     ->sortable(),
             ])
             ->filters([
                 SelectFilter::make('status')
-                    ->label('Статус')
+                    ->label(__('Status'))
                     ->options([
-                        'draft' => 'Черновик',
-                        'published' => 'Опубликован',
+                        'draft' => __('Draft status'),
+                        'published' => __('Published status'),
                     ]),
             ])
             ->recordActions([

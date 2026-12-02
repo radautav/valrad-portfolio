@@ -24,11 +24,27 @@ class ProjectCategoryResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'slug';
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Портфолио';
-
-    protected static ?string $navigationLabel = 'Категории проектов';
-
     protected static ?int $navigationSort = 2;
+
+    public static function getNavigationGroup(): string|\UnitEnum|null
+    {
+        return __('Portfolio');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('Project categories');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return __('Project category');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('Project categories');
+    }
 
     public static function form(Schema $schema): Schema
     {

@@ -32,7 +32,7 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->brandName('VALRAD')
-	    ->brandLogo(asset('images/branding/valrad/logo-light.svg'))
+            ->brandLogo(asset('images/branding/valrad/logo-light.svg'))
             ->darkModeBrandLogo(asset('images/branding/valrad/logo-dark.svg'))
             ->brandLogoHeight('2.5rem')
             ->favicon(asset('images/branding/valrad/favicon.svg'))
@@ -57,14 +57,15 @@ class AdminPanelProvider extends PanelProvider
             )
             ->navigationGroups([
                 NavigationGroup::make()
-                    ->label('Портфолио'),
+                    ->label(fn(): string => __('Portfolio')),
             ])
             ->pages([
                 Dashboard::class,
             ])
             ->navigationItems([
-                NavigationItem::make('Открыть сайт')
-                    ->url(fn(): string => url('/ru'))
+                NavigationItem::make('open-website')
+                    ->label(fn(): string => __('Open website'))
+                    ->url(fn(): string => url('/' . app()->getLocale()))
                     ->icon('heroicon-o-globe-alt'),
             ])
             ->discoverWidgets(

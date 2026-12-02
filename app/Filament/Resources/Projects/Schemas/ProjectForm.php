@@ -20,18 +20,18 @@ class ProjectForm
         return $schema
             ->components([
 
-                Section::make('Project Information')
-                    ->description('Основная информация о проекте')
+                Section::make(__('Project information'))
+                    ->description(__('Basic project information'))
                     ->schema([
                         FileUpload::make('featured_image')
-                            ->label('Главное изображение')
+                            ->label(__('Featured image'))
                             ->image()
                             ->disk('public')
                             ->directory('projects')
                             ->columnSpanFull(),
 
                         TextInput::make('project_url')
-                            ->label('Ссылка на проект')
+                            ->label(__('Project URL'))
                             ->url()
                             ->maxLength(255),
 
@@ -46,17 +46,17 @@ class ProjectForm
                             ->maxLength(255),
 
                         TagsInput::make('technologies')
-                            ->label('Технологии проекта')
-                            ->placeholder('Например: PHP, Laravel, MySQL')
+                            ->label(__('Project technologies'))
+                            ->placeholder(__('Technologies placeholder'))
                             ->columnSpanFull(),
                     ])
                     ->columns(2),
 
-                Section::make('Категории проекта')
-                    ->description('Выбери одну или несколько категорий')
+                Section::make(__('Project categories'))
+                    ->description(__('Select one or more categories'))
                     ->schema([
                         Select::make('categories')
-                            ->label('Категории')
+                            ->label(__('Categories'))
                             ->relationship(
                                 name: 'categories',
                                 titleAttribute: 'slug'
@@ -75,23 +75,23 @@ class ProjectForm
                             ->columnSpanFull(),
                     ]),
 
-                Section::make('Publication')
+                Section::make(__('Publication'))
                     ->schema([
                         Select::make('status')
-                            ->label('Статус')
+                            ->label(__('Status'))
                             ->options([
-                                'draft' => 'Черновик',
-                                'published' => 'Опубликован',
+                                'draft' => __('Draft status'),
+                                'published' => __('Published status'),
                             ])
                             ->default('draft')
                             ->required(),
 
                         Toggle::make('is_featured')
-                            ->label('Избранный проект')
+                            ->label(__('Featured project'))
                             ->default(false),
 
                         TextInput::make('sort_order')
-                            ->label('Порядок отображения')
+                            ->label(__('Sort order'))
                             ->numeric()
                             ->default(0)
                             ->required(),
