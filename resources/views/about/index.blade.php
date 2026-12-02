@@ -19,7 +19,7 @@
                 </p>
             </div>
 
-            <div class="row align-items-center g-5">
+            <div class="row align-items-center gx-4 gy-4">
 
                 <div class="col-lg-5">
                     <div class="about-image reveal">
@@ -57,9 +57,18 @@
                             </div>
                         </div>
 
-                        <a href="{{ route('portfolio.index') }}" class="btn btn-primary mt-4">
-                            {{ __('View projects') }}
-                        </a>
+                        <div class="about-actions">
+                            <a href="{{ route('home') }}#contact" class="btn btn-primary">
+                                {{ __('Contact me') }}
+                                <span aria-hidden="true">→</span>
+                            </a>
+
+                            <a href="{{ route('portfolio.index') }}" class="btn btn-outline-light">
+                                {{ __('View projects') }}
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+
                     </div>
                 </div>
 
@@ -78,7 +87,7 @@
 
             <div class="row g-4">
 
-                <div class="col-6 col-md-4 col-lg-3">
+                <div class="col-6 col-lg-3">
                     <div class="skill-card reveal reveal-delay-1">
                         <div class="skill-icon">PHP</div>
                         <h3>PHP</h3>
@@ -86,7 +95,7 @@
                     </div>
                 </div>
 
-                <div class="col-6 col-md-4 col-lg-3">
+                <div class="col-6 col-lg-3">
                     <div class="skill-card reveal reveal-delay-2">
                         <div class="skill-icon">L</div>
                         <h3>Laravel</h3>
@@ -94,7 +103,7 @@
                     </div>
                 </div>
 
-                <div class="col-6 col-md-4 col-lg-3">
+                <div class="col-6 col-lg-3">
                     <div class="skill-card reveal reveal-delay-3">
                         <div class="skill-icon">SQL</div>
                         <h3>MySQL</h3>
@@ -102,7 +111,7 @@
                     </div>
                 </div>
 
-                <div class="col-6 col-md-4 col-lg-3">
+                <div class="col-6 col-lg-3">
                     <div class="skill-card reveal reveal-delay-4">
                         <div class="skill-icon">F</div>
                         <h3>Filament</h3>
@@ -110,7 +119,7 @@
                     </div>
                 </div>
 
-                <div class="col-6 col-md-4 col-lg-3">
+                <div class="col-6 col-lg-3">
                     <div class="skill-card reveal reveal-delay-1">
                         <div class="skill-icon">JS</div>
                         <h3>JavaScript</h3>
@@ -118,7 +127,7 @@
                     </div>
                 </div>
 
-                <div class="col-6 col-md-4 col-lg-3">
+                <div class="col-6 col-lg-3">
                     <div class="skill-card reveal reveal-delay-2">
                         <div class="skill-icon">B</div>
                         <h3>Bootstrap</h3>
@@ -126,7 +135,7 @@
                     </div>
                 </div>
 
-                <div class="col-6 col-md-4 col-lg-3">
+                <div class="col-6 col-lg-3">
                     <div class="skill-card reveal reveal-delay-3">
                         <div class="skill-icon">G</div>
                         <h3>Git</h3>
@@ -134,7 +143,7 @@
                     </div>
                 </div>
 
-                <div class="col-6 col-md-4 col-lg-3">
+                <div class="col-6 col-lg-3">
                     <div class="skill-card reveal reveal-delay-4">
                         <div class="skill-icon">HTML</div>
                         <h3>HTML & CSS</h3>
